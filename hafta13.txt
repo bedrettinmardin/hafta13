@@ -1,0 +1,48 @@
+SELECT        sut_id, musteri_kodu, sut_fiyat, sut_lt, sut_tutar, tarih
+FROM            alinan_sut
+WHERE        (sut_lt <
+                             (SELECT        AVG(sut_lt) AS sut_ortalama
+                               FROM            alinan_sut AS alinan_sut_1))
+--süt ortalamasını bulan ve ortalamanın altındakileri bulan kod
+.
+.
+.
+.
+.
+SELECT        AVG(toplam) AS toplam
+FROM            (SELECT        musteri_kodu, SUM(sut_tutar) AS toplam
+                          FROM            alinan_sut
+                          GROUP BY musteri_kodu) AS derivedtbl_1
+
+
+-- select içinde select 
+-- bedretttin malla
+.
+.
+.
+.
+.
+USE [bawary_sut]
+GO
+/****** Object:  StoredProcedure [dbo].[alacakli_buay]    Script Date: 27.12.2025 14:18:16 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER PROCEDURE [dbo].[alacakli_buay] 
+( @tarih1 date, 
+@tarih2 date )
+
+AS
+BEGIN
+SELECT        SUM(sut_tutar) AS Expr1
+FROM            alinan_sut
+WHERE        (tarih BETWEEN @tarih1 AND @tarih2)
+END
+
+....
+.
+.
+.
+.
+
